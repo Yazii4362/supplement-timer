@@ -95,10 +95,10 @@
     var wake = $("#wake").value || "07:00";
 
     // 시간표
-    var table = SLOTS.map(function (slot) {
+    var used = SLOTS.filter(function (slot) { return res.placed[slot.key].length; });
+    var table = used.map(function (slot, i) {
       var keys = res.placed[slot.key];
-      if (!keys.length) return "";
-      return '<li><span class="rows__label"><i>' + (SLOTS.indexOf(slot) + 1) + "</i>" + slot.label + "</span>" +
+      return '<li><span class="rows__label"><i>' + (i + 1) + "</i>" + slot.label + "</span>" +
         '<span class="rows__value"><span style="color:var(--muted);font-weight:600">' + timePlus(wake, slot.offset) + "</span><br>" +
         keys.map(function (k) { return SUPPS[k].emoji + " " + SUPPS[k].name; }).join("<br>") + "</span></li>";
     }).join("");
