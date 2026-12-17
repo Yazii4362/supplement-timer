@@ -140,7 +140,7 @@
       conflictHtml;
 
     var doItems = [];
-    doItems.push("<li>기상 직후 공복은 <b>" + timePlus(wake, 0) + "</b>, 취침 전은 <b>" + timePlus(wake, 16.5) + "</b>로 기억하세요</li>");
+    doItems.push("<li>기상 직후 공복 <b>" + timePlus(wake, 0) + "</b> · 취침 전 <b>" + timePlus(wake, 16.5) + "</b>을 기억하세요</li>");
     found.filter(function (c) { return c.level === "warn"; }).slice(0, 3).forEach(function (c) {
       doItems.push("<li><b>" + c.title + "</b>은 서로 다른 구간에 넣었어요 — 최소 2시간 간격</li>");
     });
