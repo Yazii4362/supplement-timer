@@ -823,8 +823,7 @@ u.hl--warn, .hl-underline--warn {
   border-top: 1px dashed #CFECDC;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: .07em;
-  text-transform: uppercase;
+  letter-spacing: .04em;
   color: #74A48B;
 }
 .rx__meta b { font-weight: 800; color: #4F8A6C; }
