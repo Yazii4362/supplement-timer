@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>영양제 복용 시간표 계산기 | 철분·칼슘 상극 조합 확인 - 영양제타임</title>
+<meta name="description" content="먹고 있는 영양제를 체크하면 철분+칼슘 같은 흡수 방해 조합을 알려 주고, 아침 공복부터 취침 전까지 하루 복용 시간표를 만들어 줍니다.">
+<link rel="canonical" href="https://supplement-timer.vercel.app/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="영양제타임">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="영양제타임">
+<meta property="og:title" content="영양제 복용 시간표 계산기 | 상극 조합 확인">
+<meta property="og:description" content="철분·칼슘·마그네슘·아연 등 먹는 영양제의 상극 조합과 최적 복용 시간표를 한 번에.">
+<meta property="og:url" content="https://supplement-timer.vercel.app/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="영양제타임 · 복용 시간표 계산기">
+<meta name="twitter:description" content="상극 조합 경고와 하루 복용 시간표를 만들어 드립니다.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3376087818534224" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "영양제타임 - 영양제 복용 시간표 계산기",
+  "url": "https://supplement-timer.vercel.app/",
+  "applicationCategory": "HealthApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "복용 중인 영양제를 선택하면 상극 조합과 하루 복용 시간표를 계산합니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="/"><span class="brand__mark" aria-hidden="true">💊</span><span class="brand__name">영양제타임</span></a>
+    <nav class="hdr__nav" aria-label="주요 메뉴">
+      <a href="#calc">시간표</a>
+      <a href="#guide">사용법</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Supplement timer</p>
+      <h1>영양제,<br>같이 먹어도 될까요?</h1>
+      <p class="lede">먹고 있는 영양제를 체크하면 흡수를 방해하는 조합을 찾아내고, 아침 공복부터 취침 전까지 하루 복용 시간표를 만들어 드립니다.</p>
+      <ul class="hero__tags">
+        <li>11가지 성분</li>
+        <li>상극 조합 자동 경고</li>
+        <li>5구간 시간표</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" data-slot="top"></div>
+  </div>
+
+  <section id="calc" class="section wrap">
+    <div class="card card--pad">
+      <form id="suppForm" autocomplete="off">
+        <div class="field">
+          <span class="field__label">먹고 있는 영양제 <span id="countLabel" style="color:var(--muted);font-weight:600">(0개 선택)</span></span>
+          <div class="chips" id="suppChips" role="group" aria-label="영양제 선택">
+            <button type="button" class="chip" data-supp="iron" aria-pressed="false"><span class="chip__emoji">🩸</span>철분</button>
+            <button type="button" class="chip" data-supp="calcium" aria-pressed="false"><span class="chip__emoji">🦴</span>칼슘</button>
+            <button type="button" class="chip" data-supp="magnesium" aria-pressed="false"><span class="chip__emoji">🌙</span>마그네슘</button>
+            <button type="button" class="chip" data-supp="zinc" aria-pressed="false"><span class="chip__emoji">🛡️</span>아연</button>
+            <button type="button" class="chip" data-supp="vitd" aria-pressed="false"><span class="chip__emoji">☀️</span>비타민D</button>
+            <button type="button" class="chip" data-supp="omega3" aria-pressed="false"><span class="chip__emoji">🐟</span>오메가3</button>
+            <button type="button" class="chip" data-supp="probiotic" aria-pressed="false"><span class="chip__emoji">🦠</span>유산균</button>
+            <button type="button" class="chip" data-supp="vitb" aria-pressed="false"><span class="chip__emoji">⚡</span>비타민B</button>
+            <button type="button" class="chip" data-supp="vitc" aria-pressed="false"><span class="chip__emoji">🍊</span>비타민C</button>
+            <button type="button" class="chip" data-supp="folate" aria-pressed="false"><span class="chip__emoji">🌱</span>엽산</button>
+            <button type="button" class="chip" data-supp="caffeine" aria-pressed="false"><span class="chip__emoji">☕</span>카페인</button>
+          </div>
+          <p class="field__hint">처방약(항생제·와파린·갑상선약 등)은 이 계산기에 포함되지 않습니다. 복용 중이라면 약사에게 확인하세요.</p>
+        </div>
+
+        <div class="field">
+          <label for="wake">기상 시간</label>
+          <input class="input" type="time" id="wake" value="07:00">
+          <p class="field__hint">기상 시간을 기준으로 다섯 구간의 시각을 계산합니다.</p>
+        </div>
+
+        <div class="field">
+          <label for="sleep">취침 시간</label>
+          <input class="input" type="time" id="sleep" value="23:30">
+        </div>
+
+        <button class="btn" type="submit">복용 시간표 만들기</button>
+      </form>
+    </div>
+
+    <div class="result" id="result" aria-live="polite">
+      <div class="result__head">
+        <h2 class="result__title" id="resTitle">오늘의 복용 시간표</h2>
+        <span class="pill pill--brand" id="resPill">0개</span>
+      </div>
+      <div class="result__body" id="resBody"></div>
+      <div class="result__foot" id="resFoot"></div>
+    </div>
+
+    <div class="ad-slot" data-slot="result"></div>
+  </section>
+
+  <section id="guide" class="section wrap">
+    <div class="section__head">
+      <h2>사용법</h2>
+      <p>체크만 하면 시간표가 나옵니다.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>먹는 영양제를 모두 체크합니다</h3>
+        <p>종합비타민에 들어 있는 성분까지 알고 있다면 개별로 체크하세요. 커피나 녹차를 하루 2잔 이상 마신다면 &lsquo;카페인&rsquo;도 포함하는 편이 정확합니다.</p>
+      </li>
+      <li>
+        <h3>기상·취침 시간을 넣습니다</h3>
+        <p>시간표의 각 구간 시각이 내 생활 패턴에 맞게 바뀝니다. 교대 근무라면 실제로 일어나는 시간을 기준으로 넣으세요.</p>
+      </li>
+      <li>
+        <h3>경고를 먼저 확인합니다</h3>
+        <p>결과 위쪽에 흡수를 방해하는 조합이 나옵니다. 경고가 있으면 시간표에서 해당 성분이 서로 다른 구간에 배치되니, 그대로 따라 먹으면 됩니다.</p>
+      </li>
+    </ol>
+
+    <div class="divider"></div>
+
+    <div class="prose mt-24">
+      <h2>같이 먹으면 안 되는 조합이 있는 이유</h2>
+      <p>영양소는 장에서 흡수될 때 같은 통로를 쓰는 경우가 많습니다. 대표적으로 <strong>철분·칼슘·아연</strong>은 서로 비슷한 수송체를 두고 경쟁합니다. 세 가지를 한 번에 먹으면 흡수율이 각각 떨어져, 비싼 영양제를 먹고도 효과를 보기 어려울 수 있습니다.</p>
+      <p><strong>커피·녹차의 탄닌과 카페인</strong>은 철분과 결합해 흡수를 크게 떨어뜨립니다. 철분제를 커피와 함께 먹으면 흡수율이 절반 가까이 줄 수 있어, 최소 1~2시간 간격을 두는 것이 좋습니다. 반대로 <strong>비타민C</strong>는 철분 흡수를 돕기 때문에 함께 먹으면 좋은 조합입니다.</p>
+      <p>지용성인 <strong>비타민D·오메가3</strong>는 공복보다 식사와 함께 먹을 때 흡수가 좋아집니다. 반면 <strong>유산균</strong>은 위산이 적은 공복이나 취침 전에 먹을 때 생존율이 높다는 보고가 있습니다.</p>
+
+      <h3>성분별 기본 원칙</h3>
+      <table>
+        <thead><tr><th>성분</th><th>추천 시간</th><th>같이 피할 것</th></tr></thead>
+        <tbody>
+          <tr><td>철분</td><td>공복 또는 비타민C와 함께</td><td>칼슘·아연·커피·차</td></tr>
+          <tr><td>칼슘</td><td>식후, 1회 500mg 이하로 분할</td><td>철분·아연·마그네슘(고용량)</td></tr>
+          <tr><td>마그네슘</td><td>취침 전</td><td>칼슘(고용량)·철분</td></tr>
+          <tr><td>아연</td><td>공복 또는 취침 전</td><td>철분·칼슘</td></tr>
+          <tr><td>비타민D</td><td>지방이 있는 식사 후</td><td>—</td></tr>
+          <tr><td>오메가3</td><td>식후</td><td>혈전용해제(의사 상담)</td></tr>
+          <tr><td>유산균</td><td>공복 또는 취침 전</td><td>뜨거운 음료</td></tr>
+          <tr><td>비타민B</td><td>아침</td><td>늦은 오후 이후 복용</td></tr>
+          <tr><td>비타민C</td><td>아침·점심 식후</td><td>공복 과다복용</td></tr>
+        </tbody>
+      </table>
+
+      <h2>시간표를 지키는 요령</h2>
+      <p>영양제를 여러 개 먹을 때 가장 흔한 실패는 &lsquo;깜빡하고 못 먹는 것&rsquo;입니다. 시간표를 냉장고나 화장대처럼 매일 눈에 닿는 곳에 붙이고, 약통을 구간별로 나눠 두면 훨씬 쉽게 지킬 수 있습니다. 하루에 한 번 먹는 성분은 가장 잘 기억하는 구간에 몰아 두세요.</p>
+      <p>속이 쓰리거나 메스꺼움이 있다면 공복 복용을 피하고 식후로 옮기는 것이 좋습니다. 특히 철분제는 위장 자극이 큰 편이라 공복이 부담되면 식후 30분으로 바꾸세요. 흡수율이 조금 떨어져도 꾸준히 먹는 편이 낫습니다.</p>
+
+      <h2>이런 경우에는 꼭 전문가와 상담하세요</h2>
+      <p>임신·수유 중이거나, 갑상선약·와파린·항생제·당뇨약을 복용 중이라면 영양제가 약효에 영향을 줄 수 있습니다. 칼슘과 철분은 일부 항생제(테트라사이클린·퀴놀론)의 흡수를 방해하고, 비타민K는 와파린 작용을 낮춥니다. 신장 질환이 있다면 마그네슘·칼륨 섭취에 주의해야 합니다. 이 계산기는 일반적인 성인 기준의 참고 자료이므로, 복용 중인 약이 있다면 약사나 의사에게 전체 목록을 보여 주고 확인하세요.</p>
+    </div>
+
+    <div class="ad-slot" data-slot="guide"></div>
+  </section>
+
+  <section id="faq" class="section wrap">
+    <div class="section__head">
+      <h2>자주 묻는 질문</h2>
+      <p>영양제 복용에 대해 가장 많이 받는 질문</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>철분제는 꼭 공복에 먹어야 하나요?</summary>
+        <div class="faq__a"><p>공복 흡수율이 가장 높지만 속이 쓰리다면 식후 30분으로 옮겨도 됩니다. 이때 커피·녹차·우유는 피하고, 비타민C가 든 과일주스와 함께 먹으면 흡수를 도울 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>종합비타민 하나로 충분하지 않나요?</summary>
+        <div class="faq__a"><p>종합비타민은 대부분의 성분을 한 알에 담아 편하지만, 칼슘·마그네슘처럼 한 알에 담기 어려운 미네랄은 양이 적습니다. 골밀도나 수면 때문에 따로 먹는다면 개별 제품이 나을 수 있습니다.</p></div>
+      </details>
+      <details>
+        <summary>마그네슘을 밤에 먹으면 정말 잠이 잘 오나요?</summary>
+        <div class="faq__a"><p>마그네슘은 신경 이완과 근육 이완에 관여해 취침 전 복용이 권장됩니다. 다만 수면제처럼 즉각적인 효과를 기대하기는 어렵고, 결핍이 있는 경우에 효과가 더 뚜렷합니다.</p></div>
+      </details>
+      <details>
+        <summary>영양제를 먹으면 소변이 노래지는데 괜찮나요?</summary>
+        <div class="faq__a"><p>비타민B2(리보플라빈) 때문인 경우가 대부분이며 몸에 해롭지 않습니다. 수용성 비타민은 필요한 양을 넘으면 소변으로 배출되기 때문입니다. 다만 소변색이 진한 갈색이라면 수분 부족이나 다른 원인일 수 있어 확인이 필요합니다.</p></div>
+      </details>
+      <details>
+        <summary>계산 결과와 약사의 안내가 다르면 어떻게 하나요?</summary>
+        <div class="faq__a"><p>약사나 의사의 안내를 따르세요. 복용 중인 처방약, 신장·간 기능, 위장 상태까지 고려한 판단이기 때문입니다. 이 계산기는 일반적인 성인을 기준으로 한 참고 자료입니다.</p></div>
+      </details>
+    </div>
+
+    <div class="related">
+      <div class="section__head">
+        <h2>다른 생활 계산기</h2>
+        <p>같이 쓰면 좋은 무료 계산기 6종</p>
+      </div>
+      <div class="related__grid">
+        <a class="related__item" href="https://skin-cycle-calc.vercel.app/"><span class="related__emoji">💉</span><span class="related__txt"><b>시술사이클</b><span>피부과 시술 리터치 주기</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://pet-care-calc.vercel.app/"><span class="related__emoji">🐾</span><span class="related__txt"><b>멍냥칼로리</b><span>사료량·위험음식 계산</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://rent-converter.vercel.app/"><span class="related__emoji">🏠</span><span class="related__txt"><b>전월세계산</b><span>전환율·보증금 손익분기</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://caffeine-clock.vercel.app/"><span class="related__emoji">☕</span><span class="related__txt"><b>카페인시계</b><span>잔여 카페인·수면 시간</span></span><span class="related__arrow">→</span></a>
+        <a class="related__item" href="https://travel-duty-calc.vercel.app/"><span class="related__emoji">✈️</span><span class="related__txt"><b>여행면세</b><span>면세 한도·수하물 규정</span></span><span class="related__arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <span class="foot__brand"><span class="brand__mark" aria-hidden="true">💊</span>영양제타임</span>
+      <nav class="foot__links" aria-label="사이트 정보">
+        <a href="/">홈</a>
+        <a href="/about.html">사이트 소개</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/terms.html">이용약관</a>
+        <a href="mailto:image4362@gmail.com">문의</a>
+      </nav>
+    </div>
+    <div class="foot__note">
+      <p>영양제타임의 결과는 일반적인 성인 기준의 <strong>참고용 정보</strong>이며, 의학적 처방이나 약물 상호작용 검토를 대신하지 않습니다. 처방약 복용 중이라면 의사·약사와 상담하세요.</p>
+      <p>© 2026 영양제타임. 문의: image4362@gmail.com</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/ad-config.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
